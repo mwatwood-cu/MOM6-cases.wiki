@@ -177,16 +177,16 @@ Repeat the steps above but replace "cheyenne-intel.mk" to "summit-intel.mk"
 ### On CU Boulder - Summit
 This process is similar to the two above.
 1. First, compile FMS and MOM6. (see above)
-2. Create a batch script to submit the job.
+2. Navigate to the folder of the example you want to run. Double gyre is small enough to run on a single core.
+3. Create a batch script to submit the job.
 	* For more details on submitting jobs on Summit, see https://curc.readthedocs.io/en/latest/running-jobs/batch-jobs.html
 	```
 	#!/bin/bash
 
-	#SBATCH --nodes=32
-	#SBATCH --ntasks=1
+	#SBATCH --nodes=1
+	#SBATCH --ntasks=16
 	#SBATCH --time=00:10:00
 	#SBATCH --partition=shas-testing
-	#SBATCH --qos=testing
 	#SBATCH --output=sample-%j.out
 
 	module purge
@@ -194,7 +194,7 @@ This process is similar to the two above.
 	module load intel/17.4 impi netcdf
 	echo "== This is the scripting step! =="
 	### Run the executable
-    mpirun -np 32 ~/path/to/MOM6-cases/build/intel/ocean_only/repro/MOM6
+        mpirun -np 16 ~/path/to/MOM6-cases/build/intel/ocean_only/repro/MOM6
 	echo "== End of Job =="
 	```
 3. Submit your job
